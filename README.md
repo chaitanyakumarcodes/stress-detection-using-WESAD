@@ -185,9 +185,8 @@ Each physiological modality is processed independently using dedicated 1D convol
 ```mermaid
 flowchart TD
 
-A[Physiological Signals]
-    --> B[Feature Extraction]
-    --> C[Feature Matrix]
+A[Physiological Signals] --> B[Feature Extraction]
+B --> C[Feature Matrix]
 
 C --> D[Random Forest]
 C --> E[XGBoost]
@@ -195,8 +194,9 @@ C --> E[XGBoost]
 D --> F[Hyperparameter Tuning]
 E --> F
 
-F --> G[Leave-One-Subject-Out (LOSO) Validation]
-G --> H[Accuracy • Precision • Recall • F1 Score]
+F --> G["Leave-One-Subject-Out<br/>(LOSO) Validation"]
+
+G --> H["Accuracy<br/>Precision<br/>Recall<br/>F1 Score"]
 ```
 ---
 
