@@ -183,37 +183,21 @@ Each physiological modality is processed independently using dedicated 1D convol
 ## Machine Learning Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TD
 
-Signals
+A[Physiological Signals]
+    --> B[Feature Extraction]
+    --> C[Feature Matrix]
 
-↓
+C --> D[Random Forest]
+C --> E[XGBoost]
 
-Feature Extraction
+D --> F[Hyperparameter Tuning]
+E --> F
 
-↓
-
-Feature Matrix
-
-↓
-
-Random Forest
-&
-XGBoost
-
-↓
-
-Hyperparameter Optimization
-
-↓
-
-Leave-One-Subject-Out Cross Validation
-
-↓
-
-Evaluation Metrics
+F --> G[Leave-One-Subject-Out (LOSO) Validation]
+G --> H[Accuracy • Precision • Recall • F1 Score]
 ```
-
 ---
 
 # Exploratory Data Analysis
@@ -341,17 +325,6 @@ jupyter notebook stress-detection-random-forest-xgboost.ipynb
 ```bash
 jupyter notebook stress-detection-1d-cnn.ipynb
 ```
-
----
-
-# Future Improvements
-
-* Transformer-based temporal models
-* LSTM/BiLSTM architectures
-* Real-time wearable inference
-* Mobile deployment using TensorFlow Lite
-* Explainable AI using SHAP and Grad-CAM
-* Domain adaptation for cross-dataset generalization
 
 ---
 
